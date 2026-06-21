@@ -1,6 +1,6 @@
 const editor = document.getElementById('editor');
 const wordCountEl = document.getElementById('wordCount');
-const soundToggle = document.getElementById('soundToggle');
+const titleInput = document.getElementById('titleInput');
 
 let soundOn = true;
 let audioCtx = null;
@@ -172,13 +172,6 @@ editor.addEventListener('keydown', (e) => {
 
 editor.addEventListener('input', updateWordCount);
 
-soundToggle.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundToggle.dataset.on = soundOn;
-    soundToggle.textContent = 'Sound: ' + (soundOn ? 'On' : 'Off');
-    if(soundOn) ensureCtx();
-});
-
 editor.focus();
 updateWordCount();
 
@@ -188,9 +181,15 @@ saveBtn.addEventListener('click', () => {
     const blob = new Blob([text], { type: 'text/plain'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+
+    let title = titleInput.value.trim();
+    if(title === ''){
+        title = 'Untitled';
+    }
+    title = title.replace(/[\\/:*?"<>|]/g, '');
+
     a.href = url;
-    a.download = 'typerwriter-' + stamp + '.txt';
+    a.download = title + '.txt';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

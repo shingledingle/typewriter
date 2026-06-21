@@ -67,32 +67,51 @@
     background: rgba(156, 60, 40, 0.18);
   }
 
-  .statusbar{
+.statusbar{
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between; 
     padding: 12px 28px 18px 28px; 
-    border-top: 1px solid var(--rule);
     font-size: 11px;
-    letter-spacing: 1.5px; 
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--ink-soft);
-  }
+}
 
-  .sound-toggle{
+.count{
+    font-family: 'Courier Prime', monospace;
+}
+
+.title-input{
     background: none;
-    border: 1px solid var(--ink-soft);
+    border: none;
+    outline: none;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink-soft);
+    width: 200px;
+}
+
+.title-input::placeholder{
+    color: #b9ad8f;
+}
+
+.save-btn{
+    background: none;
+    border: 1px solid #cccccc;
     color: var(--ink-soft);
     font-family: 'Courier Prime', monospace;
-    font-size: 10px;
-    letter-spacing: 1.5px; 
+    font-size: 10px; 
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 5px 10px;
+    padding: 5px 10px; 
     cursor: pointer;
-    border-radius: 2px;
-    opacity: 0.75;
+    border-radius: 2px; 
+    opacity: 0.95;
     transition: opacity 0.15s ease;
-  }
+}
 
-  .sound-toggle:hover{ opacity: 1; }
-  .sound-toggle[data-on="false"]{ text-decoration: line-through }
+.save-btn:hover{ opacity: 1; }
